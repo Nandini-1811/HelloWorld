@@ -348,6 +348,10 @@ static ASTNode* parse_primary(Parser* p){
             if(!check(p,TOKEN_RPAREN)){
                 args = (ASTNode**)malloc(sizeof(ASTNode*)*32);
                 do{
+                    if(arg_count == 32){
+                        fprintf(stderr,"Parse error: more than 32 arguments\n");
+                        exit(1);
+                    }
                     skip_newlines(p);
                     args[arg_count++] = parse_expression(p);
                     skip_newlines(p);
@@ -495,6 +499,10 @@ static ASTNode* parse_func_decl(Parser* p){
     skip_newlines(p);
     if(!check(p,TOKEN_RPAREN)){
         do{
+            if(param_count == 32){
+                fprintf(stderr,"Parse error: more than 32 parameters\n");
+                exit(1);
+            }
             skip_newlines(p);
             Token pname = expect(p,TOKEN_IDENT);
             expect(p,TOKEN_IS);
@@ -619,6 +627,10 @@ static ASTNode* parse_statement(Parser* p){
                 if(!check(p,TOKEN_RPAREN)){
                     args = (ASTNode**)malloc(sizeof(ASTNode*)*32);
                     do{
+                        if(arg_count == 32){
+                            fprintf(stderr,"Parse error: more than 32 arguments\n");
+                            exit(1);
+                        }
                         skip_newlines(p);
                         args[arg_count++] = parse_expression(p);
                         skip_newlines(p);
