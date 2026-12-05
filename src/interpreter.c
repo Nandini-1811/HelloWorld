@@ -295,9 +295,7 @@ static Value val_div(Value a, Value b)
     if (bv == 0)
     {
         fprintf(stderr, "Runtime error : division by zero\n");
-        r.kind = VAL_INT;
-        r.as.int_val = 0;
-        return r;
+        exit(1);
     }
     if (a.kind == VAL_FLOAT || b.kind == VAL_FLOAT)
     {
