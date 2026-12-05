@@ -451,12 +451,18 @@ static ASTNode* parse_block(Parser* p){
     expect(p,TOKEN_LBRACE);
     skip_newlines(p);
 
-    ASTNode** stmts = (ASTNode**)malloc(sizeof(ASTNode*) * 256);
+    int capacity = 256;
+    ASTNode** stmts = (ASTNode**)malloc(sizeof(ASTNode*) * capacity);
     int count = 0 ;
 
     while(!check(p,TOKEN_RBRACE) && !check(p,TOKEN_EOF)){
         skip_newlines(p);
         if(check(p,TOKEN_RBRACE)) break;
+        if(count == capacity){
+            capacity *= 2;
+            stmts = realloc(stmts, sizeof(ASTNode*) * capacity);
+            if(!stmts){ fprintf(stderr,"Out of memory\n"); exit(1); }
+        }
         stmts[count++] = parse_statement(p);
         skip_newlines(p);
     }
@@ -795,7 +801,8 @@ ASTNode* parse(Token* tokens, int count){
     p.count = count;
     p.had_error = 0;
 
-    ASTNode** stmts = (ASTNode**)malloc(sizeof(ASTNode*)*512);
+    int capacity = 512;
+    ASTNode** stmts = (ASTNode**)malloc(sizeof(ASTNode*) * capacity);
     int stmt_count = 0;
 
     skip_newlines(&p);
@@ -803,6 +810,11 @@ ASTNode* parse(Token* tokens, int count){
     while(!check(&p,TOKEN_EOF)){
         skip_newlines(&p);
         if(check(&p,TOKEN_EOF)) break;
+        if(stmt_count == capacity){
+            capacity *= 2;
+            stmts = realloc(stmts, sizeof(ASTNode*) * capacity);
+            if(!stmts){ fprintf(stderr,"Out of memory\n"); exit(1); }
+        }
         stmts[stmt_count++] = parse_statement(&p);
         skip_newlines(&p);
     }

@@ -32,8 +32,8 @@ char* read_file(const char* path){
     rewind(f);
 
     char* buffer = (char*)malloc(size+1);
-    fread(buffer,1,size,f);
-    buffer[size] = '\0';
+    size_t bytes_read = fread(buffer,1,size,f);
+    buffer[bytes_read] = '\0';
     fclose(f);
 
     /* strip BOM */
@@ -57,13 +57,14 @@ int main(int argc, char* argv[]){
     Scanner s;
     scanner_init(&s,source);
     
-    Token* tokens = (Token*)malloc(sizeof(Token) * 4096);
-    int count = 0;
+    int capacity = 4096, count = 0;
+    Token* tokens = malloc(sizeof(Token) * capacity);
     Token t;
-    do{
+    do {
         t = next_token(&s);
+        if (count == capacity) { capacity *= 2; tokens = realloc(tokens, sizeof(Token) * capacity); }
         tokens[count++] = t;
-    }while(t.type != TOKEN_EOF);
+    } while (t.type != TOKEN_EOF);
 
     /* Stage 2 : Parse */
     ASTNode* ast = parse(tokens,count);
