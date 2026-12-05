@@ -821,6 +821,7 @@ ASTNode* parse(Token* tokens, int count){
 
     if(p.had_error){
         fprintf(stderr,"Parsing failed with errors.\n");
+        exit(1);
     }
 
     return make_program(stmts , stmt_count);
