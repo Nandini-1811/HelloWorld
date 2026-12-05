@@ -108,16 +108,31 @@ Program Output
 
 ## Build
 
+Windows (MinGW):
+
 ```bash
-gcc -Wall -Iinclude src/scanner.c src/parser.c src/symtable.c src/semantic.c src/ir_gen.c src/interpreter.c src/main.c -o lang
+mingw32-make
+```
+
+Linux or macOS:
+
+```bash
+make
 ```
 
 ## Run
 
-```bash
-.\lang.exe yourfile.learn
+Windows:
+
+```powershell
+.\lang.exe test/hello.learn
 ```
 
+Linux or macOS:
+
+```bash
+./lang test/hello.learn
+```
 ---
 
 ## Project Structure
