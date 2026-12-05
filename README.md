@@ -161,7 +161,7 @@ The compiler detects and reports:
 
 - **Scanner** — hand-written DFA with maximal munch, tracks line/column
 - **Parser** — recursive descent with operator precedence via call chain
-- **Symbol table** — hash table with djb2-style hash, pointer-to-pointer scope exit
+- **Symbol table** — hash table with polynomial rolling hash (multiplier 31), pointer-to-pointer scope exit
 - **IR** — 3-address code with temporaries, labels, and jump instructions
 - **Interpreter** — stack frame architecture for correct recursion
 

@@ -77,7 +77,7 @@ int main(int argc, char* argv[]){
     /* Stage 3 : Semantic Analysis */
     int errors = analyze(ast);
     if(errors){
-        fprintf(stderr,"Compilation failed./n");
+        fprintf(stderr,"Compilation failed.\n");
         return 1;
     }
     
