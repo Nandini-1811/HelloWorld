@@ -62,7 +62,12 @@ int main(int argc, char* argv[]){
     Token t;
     do {
         t = next_token(&s);
-        if (count == capacity) { capacity *= 2; tokens = realloc(tokens, sizeof(Token) * capacity); }
+        if (count == capacity) { 
+            capacity *= 2; tokens = realloc(tokens, sizeof(Token) * capacity); 
+            if (!tokens) { 
+                fprintf(stderr, "Out of memory\n"); exit(1); 
+            }
+        }
         tokens[count++] = t;
     } while (t.type != TOKEN_EOF);
 
